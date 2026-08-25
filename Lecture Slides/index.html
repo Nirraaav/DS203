@@ -249,6 +249,8 @@ body {
 .sb-item .svg-icon { flex: none; width: 17px; height: 17px; }
 .sb-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.window.no-sidebar .sidebar { display: none; }
+
 .content { flex: 1; min-width: 0; }
 
 /* ---------- items ---------- */
@@ -390,7 +392,7 @@ body {
 @media (max-width: 780px) {
   body { padding: 0; }
   .window { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
-  .sidebar, .hint { display: none; }
+  .sidebar, .hint, #sidebar-btn { display: none; }
 }
 @media (max-width: 480px) {
   [data-view="list"] .listhead, [data-view="list"] .item a { grid-template-columns: 24px minmax(0, 1fr) 88px; }
@@ -402,6 +404,7 @@ body {
 <h1 class="sr-only">Lecture Slides</h1>
 <div class="window">
 <header class="headerbar">
+<button class="btn" type="button" id="sidebar-btn" aria-pressed="true" aria-label="Toggle sidebar" title="Toggle sidebar (F9)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="M6.4 2.8v10.4"/></svg></button>
 <div class="linked"><a class="btn" href="../index.html" aria-label="Back" title="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></a><button class="btn" type="button" disabled aria-label="Forward"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button></div>
 <nav class="pathbar" aria-label="Location"><a href="../index.html">DS203</a><span class="sep">/</span><span class="current" aria-current="page">Lecture Slides</span></nav>
 <div class="hb-end"><button class="btn" type="button" id="search-btn" aria-expanded="false" aria-label="Search this folder" title="Search (Ctrl+F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.2 3.2"/></svg></button><div class="linked"><button class="btn active" type="button" data-set-view="grid" aria-pressed="true" aria-label="Icon view" title="Icon view"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.3"/><rect x="9" y="2" width="5" height="5" rx="1.3"/><rect x="2" y="9" width="5" height="5" rx="1.3"/><rect x="9" y="9" width="5" height="5" rx="1.3"/></svg></button><button class="btn" type="button" data-set-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="2.4" height="2.4" rx=".8"/><rect x="6" y="3.4" width="8" height="1.6" rx=".8"/><rect x="2" y="6.8" width="2.4" height="2.4" rx=".8"/><rect x="6" y="7.2" width="8" height="1.6" rx=".8"/><rect x="2" y="10.6" width="2.4" height="2.4" rx=".8"/><rect x="6" y="11" width="8" height="1.6" rx=".8"/></svg></button></div></div>
@@ -435,7 +438,7 @@ body {
 <li class="item file" data-name="list_of_numbers.txt"><a href="list_of_numbers.txt" title="list_of_numbers.txt — 5 B — 07 Aug 2024  09:43"><span class="icon" style="--type:var(--c-sapphire)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">TXT</span></span><span class="label">list_of_numbers.txt</span><span class="meta size">5 B</span><span class="meta date">07 Aug 2024  09:43</span></a></li>
 <li class="item file" data-name="simple linear regression derivation.pdf"><a href="Simple Linear Regression Derivation.pdf" title="Simple Linear Regression Derivation.pdf — 473.5 kB — 30 Aug 2024  09:41"><span class="icon" style="--type:var(--c-red)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">PDF</span></span><span class="label">Simple Linear Regression Derivation.pdf</span><span class="meta size">473.5 kB</span><span class="meta date">30 Aug 2024  09:41</span></a></li>
 <li class="item file" data-name="sine-segment-perturbed.csv"><a href="sine-segment-perturbed.csv" title="sine-segment-perturbed.csv — 11.6 kB — 19 Nov 2024  23:18"><span class="icon" style="--type:var(--c-green)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">CSV</span></span><span class="label">sine-segment-perturbed.csv</span><span class="meta size">11.6 kB</span><span class="meta date">19 Nov 2024  23:18</span></a></li>
-<li class="item file" data-name="squares1.png"><a href="squares1.png" title="squares1.png — 6.9 kB — 19 Nov 2024  23:18"><span class="icon thumb" style="--type:var(--c-pink)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">PNG</span><img src="squares1.png" alt="" loading="lazy" onerror="this.remove()"></span><span class="label">squares1.png</span><span class="meta size">6.9 kB</span><span class="meta date">19 Nov 2024  23:18</span></a></li>
+<li class="item file" data-name="squares1.png"><a href="squares1.png" title="squares1.png — 6.9 kB — 19 Nov 2024  23:18"><span class="icon thumb" style="--type:var(--c-pink)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">PNG</span><img src="data:image/webp;base64,UklGRhgCAABXRUJQVlA4IAwCAAAQEgCdASqAAIAAPpVImUolpKIhq5ZJKLASiUAaEJPfOJIA8QD1ANwB+s29AdSfz4H6k/DDkLlrPbrhJCErEpm/l2SFC8stpXmNSVCjtlB1S6hJdlLIWvVfwVZNCCASYA/96THltBCmWja/mDg5Ld6mzB7HnrysqittQ1x3zavpX4i4jJyjqFSuTFhChM2ol0zF/lEkwTJBiVwA/u6mP/3NEDnWd//xaGtDWhhoRmY35PNImOnm/SxxQWO0zVIjwltY0D9aCnyNtiOMN6v6re3mNtsUfLu632gHz62X90L4wXtU28yYp13OUn00qCyf6IkJEBgtgegE+FwW+aO6aG+zo1lK+5drBKpq5HWRXTx793RIkiAB+OLsVrLSa8Yq/y//bq6kLduMg1N0txtqA32ijd/uwHhyZfJNErqsTvymc/iYia2+uo/Gf2HB7xBFH/tDrWL6H5PVVjSEY3r1Jn10l0Pu1OMuVpSoJy+i0zUydwM+t3zNs5YEA1KxEnIMRJPSfWllkBHoH6CCLSdiPBdg9Jcd/WJe3YHkxAAKPmBAGPQNofISCZNLWK7n4hu4pS3XkkMwNLA7RLoLVCZqZ8/15XucRk3LPnliKpPIp9xdH/ePT/bNqe4CSYRB6SJrcOEloxHXFQEr04Q3/Nbox+uV14GvZsOH93xf4yflwiwAFzOHDJPGM+naQAAAAA==" alt="" width="128" height="128" decoding="async" onerror="this.remove()"></span><span class="label">squares1.png</span><span class="meta size">6.9 kB</span><span class="meta date">19 Nov 2024  23:18</span></a></li>
 <li class="item file" data-name="variables.txt"><a href="variables.txt" title="variables.txt — 18 B — 07 Aug 2024  09:41"><span class="icon" style="--type:var(--c-sapphire)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">TXT</span></span><span class="label">variables.txt</span><span class="meta size">18 B</span><span class="meta date">07 Aug 2024  09:41</span></a></li>
 </ul>
 <div class="placeholder" id="no-match" hidden><svg class="svg-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.2 3.2"/></svg><strong>No results found</strong><span>Try a different search.</span></div>
@@ -472,6 +475,20 @@ body {
     var saved = localStorage.getItem('index-view');
     if (saved === 'grid' || saved === 'list') setView(saved, false);
   } catch (e) {}
+
+  var win = document.querySelector('.window');
+  var sidebarBtn = document.getElementById('sidebar-btn');
+  function setSidebar(shown, remember) {
+    win.classList.toggle('no-sidebar', !shown);
+    if (sidebarBtn) sidebarBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+    if (remember) { try { localStorage.setItem('index-sidebar', shown ? 'on' : 'off'); } catch (e) {} }
+  }
+  function toggleSidebar() { setSidebar(win.classList.contains('no-sidebar'), true); }
+  if (sidebarBtn) sidebarBtn.addEventListener('click', toggleSidebar);
+  try { if (localStorage.getItem('index-sidebar') === 'off') setSidebar(false, false); } catch (e) {}
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'F9') { e.preventDefault(); toggleSidebar(); }
+  });
 
   if (!box) return;
 

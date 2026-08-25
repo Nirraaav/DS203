@@ -249,6 +249,8 @@ body {
 .sb-item .svg-icon { flex: none; width: 17px; height: 17px; }
 .sb-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.window.no-sidebar .sidebar { display: none; }
+
 .content { flex: 1; min-width: 0; }
 
 /* ---------- items ---------- */
@@ -390,7 +392,7 @@ body {
 @media (max-width: 780px) {
   body { padding: 0; }
   .window { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
-  .sidebar, .hint { display: none; }
+  .sidebar, .hint, #sidebar-btn { display: none; }
 }
 @media (max-width: 480px) {
   [data-view="list"] .listhead, [data-view="list"] .item a { grid-template-columns: 24px minmax(0, 1fr) 88px; }
@@ -402,6 +404,7 @@ body {
 <h1 class="sr-only">Images</h1>
 <div class="window">
 <header class="headerbar">
+<button class="btn" type="button" id="sidebar-btn" aria-pressed="true" aria-label="Toggle sidebar" title="Toggle sidebar (F9)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="M6.4 2.8v10.4"/></svg></button>
 <div class="linked"><a class="btn" href="../index.html" aria-label="Back" title="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></a><button class="btn" type="button" disabled aria-label="Forward"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button></div>
 <nav class="pathbar" aria-label="Location"><a href="../../index.html">DS203</a><span class="sep">/</span><a href="../index.html">Endsem</a><span class="sep">/</span><span class="current" aria-current="page">Images</span></nav>
 <div class="hb-end"><button class="btn" type="button" id="search-btn" aria-expanded="false" aria-label="Search this folder" title="Search (Ctrl+F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.2 3.2"/></svg></button><div class="linked"><button class="btn active" type="button" data-set-view="grid" aria-pressed="true" aria-label="Icon view" title="Icon view"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.3"/><rect x="9" y="2" width="5" height="5" rx="1.3"/><rect x="2" y="9" width="5" height="5" rx="1.3"/><rect x="9" y="9" width="5" height="5" rx="1.3"/></svg></button><button class="btn" type="button" data-set-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="2.4" height="2.4" rx=".8"/><rect x="6" y="3.4" width="8" height="1.6" rx=".8"/><rect x="2" y="6.8" width="2.4" height="2.4" rx=".8"/><rect x="6" y="7.2" width="8" height="1.6" rx=".8"/><rect x="2" y="10.6" width="2.4" height="2.4" rx=".8"/><rect x="6" y="11" width="8" height="1.6" rx=".8"/></svg></button></div></div>
@@ -416,7 +419,7 @@ body {
 <main class="content" id="content" data-view="grid">
 <div class="listhead"><span></span><span>Name</span><span>Size</span><span>Modified</span></div>
 <ul class="items">
-<li class="item file" data-name="slr_training_data.png"><a href="slr_training_data.png" title="slr_training_data.png — 44.4 kB — 21 Nov 2024  10:23"><span class="icon thumb" style="--type:var(--c-pink)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">PNG</span><img src="slr_training_data.png" alt="" loading="lazy" onerror="this.remove()"></span><span class="label">slr_training_data.png</span><span class="meta size">44.4 kB</span><span class="meta date">21 Nov 2024  10:23</span></a></li>
+<li class="item file" data-name="slr_training_data.png"><a href="slr_training_data.png" title="slr_training_data.png — 44.4 kB — 21 Nov 2024  10:23"><span class="icon thumb" style="--type:var(--c-pink)"><svg class="svg-icon" viewBox="0 0 52 64" aria-hidden="true"><path fill="var(--page)" stroke="var(--edge)" d="M4.5 6.5a4 4 0 0 1 4-4h22l17 17v38a4 4 0 0 1-4 4h-35a4 4 0 0 1-4-4z"/><path fill="var(--page-fold)" d="M30.5 2.5l17 17H34.5a4 4 0 0 1-4-4z"/><rect x="4.5" y="38" width="43" height="15" rx="1.5" fill="var(--type)"/></svg><span class="ext">PNG</span><img src="data:image/webp;base64,UklGRk4FAABXRUJQVlA4IEIFAACwGwCdASqAAIAAPpVEnEmlpCKkK5Q6iLASiWcvPSqHUoOHwpUAG2A5+P0Yf9i+HX50Y42nhjStcar5D9QTpM+iqcPrOfZmm8em8OBLbmFzpYHukUD4A0RXb/IxFShbr/3aqrgGZ/2MYwendGOWAOrAKgBrQRw9MsTuSA2KS+gr3DMl/brgtNOVTPtCeYuGlNKG+pci5yreHj7r/xnjGg9OCNyOQ8shodFf/BY0G5nXtR350czqmngmvT3qz3OfIEC9S3GrhyBKD1Pkwh6qTJnd96oI6NLvFw8yf21mlVy8O4miH19kgAD+/i6i0eHuRkssISefiAFQL+tlE6vsP2wh7f+MhOpnTeKU5DbA4vROJOE2OceOiaK5XeqNq91aPnKOlAKDn0wHL/Xp7u5IHVLBkElMgWXecJ9/fpYnLRtVPVRRjUd39V9ycFx6pkpqA6pVs2jAlFcIg2qcpzbPAq6ZDTmDJzItgOyfxtoczFM9ThhbGQJ9jH/8aJNOgPty1nh8i8LpmItYgnqOpcUF4qnh+ubW+P6dZrTGFZpngzI+uwmGvqz7s4EeMop6sT+kNr+2dbTngpxMzs0wMvdrPdAFseVBbaDgbHrF5sbV8FuvEbSqNDKjofpfswGTHIAAJGuZQJx5EdVERk8XwGRjVkMs+YFvQVIwJY7Z34mWJvWeliRRzLXPMZOVyNfBDg1keE2p4AsMGe/4v+huAAPFUyDU2JkTcNYwfsz17EELOCYu3xoIZZXfcFpuZifWcVGah72V3pz5HfHGtNoH/FBg+aa+E/+ILoEXsdIOg5qv3Q6HCGCW45MSkyHC+GZFxpYQAzK4Rhqd9J981e1W60DvawPxJDU1+M8dMXvrl5ZCA37y8wZuLvjZBhAVZEewh+1GZAYdS5qR6Gnt0aBHO95cxKTmpKxoYdq8+v5zousz/n/j/iml7LCA2EQCe19hmx7RP6AQK6Gnm9pX0b2ozMAVBLCl/xXKjEFO3FfU4x8DI3NLI/Aa25hdewAtAHHyOUOZLbW3jDvg7pFS/5KRFpWrpeFjuC6yuLouIPCyfs2qBytCTn+yQRhx1Uc/GaZbWM5qrUI/RhmJw2TBWiTI90bhbWtwgFFDNeDvmmgEKIOoWVUKQS1mWT8+moELURvMYuyh2EYdeW0ggcjskSRda4OdQIgJvp6b8hSdLZCaVAA6C7xTOrLmvJ4lt/EGTE0ZqoxuojpIgp5kHVeyOgDTX74lKzLNASePgmCceY83AV60G0R2wCroOk1tHQhkEpz7cEtb8yjpTx2qQSY11MyW71lMMjwQgOgi7ldUnGtPA2QkswQ0IBceSGlNJVQvkxNJOgU7vVcXLa3ICKT572SztVgm2A0NNVfOeCKLrODyEWvJytNl5bZr2vmSta03dP2DsmFkt+PeLZU3cTXPWB7jHqWx+fa+jAcAFgwpBKdRwH4ueOx26dG5vl46lVIAASrgRAUTYCOkrhjHY8VxD6JiHTKBArxZzw+CmrMp8xSYsanyZphd7zHX951bCe40BSlNJRc+y3+nQkacI42MITJZ9OkEEtLjPpYqJ9vUcrrHOPho3vFXagSef64k+y0HAr5V9AWhz3rN47p6ehmjh/GwsMsgNb2Z3cAOJQTxkaZqGs0eLBLGsH9JfDAiDgPbTeSG5KQRseWljrM8f7rps3iMCtbZ+clxN55eRY1RAGjjT0ZNy7L+YsxaGOQl9n1L+Gq0Ejo2wvMd4+vmy3Y6R20sxXkJpuy1LqSnetmEcLvx+V+//o+hpAbfbzypEYYL7JFuyZ9gMgAAAA==" alt="" width="128" height="128" decoding="async" onerror="this.remove()"></span><span class="label">slr_training_data.png</span><span class="meta size">44.4 kB</span><span class="meta date">21 Nov 2024  10:23</span></a></li>
 </ul>
 <div class="placeholder" id="no-match" hidden><svg class="svg-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.2 3.2"/></svg><strong>No results found</strong><span>Try a different search.</span></div>
 </main>
@@ -452,6 +455,20 @@ body {
     var saved = localStorage.getItem('index-view');
     if (saved === 'grid' || saved === 'list') setView(saved, false);
   } catch (e) {}
+
+  var win = document.querySelector('.window');
+  var sidebarBtn = document.getElementById('sidebar-btn');
+  function setSidebar(shown, remember) {
+    win.classList.toggle('no-sidebar', !shown);
+    if (sidebarBtn) sidebarBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+    if (remember) { try { localStorage.setItem('index-sidebar', shown ? 'on' : 'off'); } catch (e) {} }
+  }
+  function toggleSidebar() { setSidebar(win.classList.contains('no-sidebar'), true); }
+  if (sidebarBtn) sidebarBtn.addEventListener('click', toggleSidebar);
+  try { if (localStorage.getItem('index-sidebar') === 'off') setSidebar(false, false); } catch (e) {}
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'F9') { e.preventDefault(); toggleSidebar(); }
+  });
 
   if (!box) return;
 

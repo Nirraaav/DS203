@@ -249,6 +249,8 @@ body {
 .sb-item .svg-icon { flex: none; width: 17px; height: 17px; }
 .sb-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.window.no-sidebar .sidebar { display: none; }
+
 .content { flex: 1; min-width: 0; }
 
 /* ---------- items ---------- */
@@ -390,7 +392,7 @@ body {
 @media (max-width: 780px) {
   body { padding: 0; }
   .window { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
-  .sidebar, .hint { display: none; }
+  .sidebar, .hint, #sidebar-btn { display: none; }
 }
 @media (max-width: 480px) {
   [data-view="list"] .listhead, [data-view="list"] .item a { grid-template-columns: 24px minmax(0, 1fr) 88px; }
@@ -402,6 +404,7 @@ body {
 <h1 class="sr-only">tex</h1>
 <div class="window">
 <header class="headerbar">
+<button class="btn" type="button" id="sidebar-btn" aria-pressed="true" aria-label="Toggle sidebar" title="Toggle sidebar (F9)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"/><path d="M6.4 2.8v10.4"/></svg></button>
 <div class="linked"><a class="btn" href="../index.html" aria-label="Back" title="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></a><button class="btn" type="button" disabled aria-label="Forward"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button></div>
 <nav class="pathbar" aria-label="Location"><a href="../../index.html">DS203</a><span class="sep">/</span><a href="../index.html">Exercise-6-1</a><span class="sep">/</span><span class="current" aria-current="page">tex</span></nav>
 <div class="hb-end"></div>
@@ -418,5 +421,99 @@ body {
 </div>
 <footer class="statusbar"><span id="status-left">0 folders, 0 files</span><span>21 Nov 2024  10:40</span></footer>
 </div>
+<script>
+(function () {
+  var content = document.getElementById('content');
+  if (!content) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var bar = document.getElementById('searchbar');
+  var box = document.getElementById('filter');
+  var searchBtn = document.getElementById('search-btn');
+  var noMatch = document.getElementById('no-match');
+  var status = document.getElementById('status-left');
+  var baseStatus = status ? status.textContent : '';
+
+  var viewButtons = Array.prototype.slice.call(document.querySelectorAll('[data-set-view]'));
+  function setView(view, remember) {
+    content.setAttribute('data-view', view);
+    viewButtons.forEach(function (b) {
+      var on = b.getAttribute('data-set-view') === view;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (remember) { try { localStorage.setItem('index-view', view); } catch (e) {} }
+  }
+  viewButtons.forEach(function (b) {
+    b.addEventListener('click', function () { setView(b.getAttribute('data-set-view'), true); });
+  });
+  try {
+    var saved = localStorage.getItem('index-view');
+    if (saved === 'grid' || saved === 'list') setView(saved, false);
+  } catch (e) {}
+
+  var win = document.querySelector('.window');
+  var sidebarBtn = document.getElementById('sidebar-btn');
+  function setSidebar(shown, remember) {
+    win.classList.toggle('no-sidebar', !shown);
+    if (sidebarBtn) sidebarBtn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+    if (remember) { try { localStorage.setItem('index-sidebar', shown ? 'on' : 'off'); } catch (e) {} }
+  }
+  function toggleSidebar() { setSidebar(win.classList.contains('no-sidebar'), true); }
+  if (sidebarBtn) sidebarBtn.addEventListener('click', toggleSidebar);
+  try { if (localStorage.getItem('index-sidebar') === 'off') setSidebar(false, false); } catch (e) {}
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'F9') { e.preventDefault(); toggleSidebar(); }
+  });
+
+  if (!box) return;
+
+  function filter() {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (item) {
+      var match = !q || item.getAttribute('data-name').indexOf(q) !== -1;
+      item.hidden = !match;
+      if (match) shown++;
+    });
+    if (noMatch) noMatch.hidden = shown > 0;
+    if (status) status.textContent = q ? shown + ' of ' + items.length + ' items' : baseStatus;
+  }
+
+  function openSearch(seed) {
+    bar.hidden = false;
+    searchBtn.classList.add('active');
+    searchBtn.setAttribute('aria-expanded', 'true');
+    if (seed) box.value = seed;
+    box.focus();
+    if (seed) filter();
+  }
+
+  function closeSearch() {
+    bar.hidden = true;
+    searchBtn.classList.remove('active');
+    searchBtn.setAttribute('aria-expanded', 'false');
+    box.value = '';
+    filter();
+  }
+
+  box.addEventListener('input', filter);
+  searchBtn.addEventListener('click', function () {
+    if (bar.hidden) { openSearch(); } else { closeSearch(); searchBtn.focus(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!bar.hidden) { closeSearch(); searchBtn.focus(); }
+      return;
+    }
+    if (e.target === box) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); openSearch(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); openSearch(); return; }
+    // type-ahead: any printable key starts a search, like a real file manager
+    if (e.key.length === 1 && /\S/.test(e.key)) { e.preventDefault(); openSearch(e.key); }
+  });
+})();
+</script>
 </body>
 </html>
