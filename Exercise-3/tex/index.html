@@ -123,11 +123,6 @@ body {
   border-bottom: 1px solid var(--edge);
 }
 
-.lights { display: flex; gap: 7px; flex: none; }
-.lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-.lights .r { background: var(--c-red); }
-.lights .y { background: var(--c-yellow); }
-.lights .g { background: var(--c-green); }
 
 .hb-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
@@ -395,7 +390,7 @@ body {
 @media (max-width: 780px) {
   body { padding: 0; }
   .window { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
-  .sidebar, .lights, .hint { display: none; }
+  .sidebar, .hint { display: none; }
 }
 @media (max-width: 480px) {
   [data-view="list"] .listhead, [data-view="list"] .item a { grid-template-columns: 24px minmax(0, 1fr) 88px; }
@@ -407,7 +402,6 @@ body {
 <h1 class="sr-only">tex</h1>
 <div class="window">
 <header class="headerbar">
-<div class="lights" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
 <div class="linked"><a class="btn" href="../index.html" aria-label="Back" title="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></a><button class="btn" type="button" disabled aria-label="Forward"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button></div>
 <nav class="pathbar" aria-label="Location"><a href="../../index.html">DS203</a><span class="sep">/</span><a href="../index.html">Exercise-3</a><span class="sep">/</span><span class="current" aria-current="page">tex</span></nav>
 <div class="hb-end"></div>
